@@ -1,4 +1,4 @@
-package lab2;
+// Write a java program to print Hello World.[A]
 
 public class Program2 {
     public static void main(String[] args) {

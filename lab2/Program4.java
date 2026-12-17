@@ -1,4 +1,5 @@
-package lab2;
+// Write a program to get 2 numbers from the user and print the sum of two numbers using
+// command line and Scanner class.[A]
 
 import java.util.Scanner;
 
@@ -25,7 +26,5 @@ public class Program4 {
         System.out.println(a + " + " + b + " = " + (a+b));
 
         scanner.close();
-
-        
     }
 }

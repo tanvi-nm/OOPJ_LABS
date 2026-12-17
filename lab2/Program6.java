@@ -1,4 +1,5 @@
-package lab2;
+// Write a program that prompts the user to enter a letter and check whether a letter is a
+// vowel or a consonant.[C]
 
 import java.util.Scanner;
 
@@ -7,10 +8,8 @@ public class Program6 {
         
         Scanner sc = new Scanner(System.in);
 
-        char ch;
-
         System.out.print("Enter any character : ");
-        ch = sc.next().charAt(0);
+        char ch = sc.next().charAt(0);
 
         if (ch =='a' || ch =='e' || ch=='i' || ch=='o' || ch=='u' || ch == 'A' || ch == 'E' || ch == 'I' || ch == 'O' || ch == 'U') {
             System.out.println(ch + " is a vowel");

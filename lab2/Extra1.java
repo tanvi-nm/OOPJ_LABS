@@ -1,4 +1,4 @@
-package lab2;
+
 public class Extra1 {
     public static void main(String[] args) {
         int i,j,n=4,num1=0,temp;

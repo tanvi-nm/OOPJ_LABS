@@ -25,7 +25,7 @@ int main() {
         }
     }
 
-    printf("The sum of even numbers is: %d", evenSum);
+    printf("The sum of even numbers is: %d\n", evenSum);
     printf("The sum of odd numbers is: %d", oddSum);
 
     return 0;
