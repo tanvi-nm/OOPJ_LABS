@@ -1,24 +1,21 @@
+// WAP to find a sum of numbers entered by user. (E.g: 582=5+8+2=15) [A]
+
 #include <stdio.h>
 
 int main() {
 
-    int n,i, sum=0;
+    int n, temp, sum=0;
 
-    printf("Enter number of values : ");
+    printf("Enter a number : ");
     scanf("%d",&n);
+    temp = n;
 
-    int nums[n];
-
-    printf("Enter the numbers : ");
-    for (i=0; i<n; i++) {
-        scanf("%d",&nums[i]);
+    while (temp > 0) {
+        sum += temp % 10;
+        temp /= 10;
     }
 
-    for (i=0; i<n; i++) {
-        sum += nums[i];
-    }
-
-    printf("The sum of numbers entered is : %d",sum);
+    printf("The sum of digits of the number is: %d",sum);
 
     return 0;
 }

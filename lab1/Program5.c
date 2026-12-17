@@ -1,59 +1,31 @@
+// Write a program to count vowel and consonant in the given string [B].
+
 #include <stdio.h>
-#include <string.h>
+
 int main() {
 
-    int i,j,n;
-    char name[100];
-    printf("Enter a string : ");
-    gets(name);
+    char str[100];
+    printf("Enter a string: ");
+    scanf("%99[^\n]", str);
 
-    printf("Enter number of rows : ");
-    scanf("%d", &n);
+    int vCount = 0;
+    int cCount = 0;
+    int i;
 
-    for (i = 1; i <= n; i++) {
-        for (j = 1; j <= i; j++) {
-            printf("%d",j);
-        }
-        printf("\n");
-    }
-    printf("\n");
-
-    for (i = 1; i <= n; i++) {
-        for (j = 1; j <= (n - i); j++) {
-            printf(" ");
-        }
-        for (j = 1; j <= i; j++) {
-            printf("%d ",i);
-        }
-        printf("\n");
-    }
-    printf("\n");
-
-    for (i=0; i<strlen(name); i++) {
-        for (j = 1; j < (n - i); j++) {
-            printf(" ");
-        }
-        for (j=0; j<=i; j++) {
-            printf("%c ",name[j]);
-        }
-        printf("\n");
-    }
-    printf("\n");
-
-    for (i = 1; i <= n; i++) {
-        for (j = 1; j < i; j++) {
-            printf(" ");
-        }
-        for (j = 1; j <= (n - i + 1); j++) {
-            if (i % 2 == 0) {
-                printf("* ");
+    for (i = 0; str[i] != '\0'; i++) {
+        char ch = str[i];
+        if ((ch >= 'A' && ch <= 'Z') || (ch >= 'a' && ch <= 'z')) {
+            if (ch == 'A' || ch == 'E' || ch == 'I' || ch == 'O' || ch == 'U' || ch == 'a' || ch == 'e' || ch == 'i' || ch == 'o' || ch =='u') {
+            vCount++;
             }
             else {
-                printf("# ");
+                cCount++;
             }
         }
-        printf("\n");
     }
+
+    printf("Count of vowels: %d\n", vCount);
+    printf("Count of consonants: %d", cCount);
 
     return 0;
 }

@@ -1,75 +1,36 @@
+// WAP to find prime numbers between the given range[A]
+
 #include <stdio.h>
 
+int isPrime(int n);
+
 int main() {
+    int start, end;
 
-    int i,j,n;
+    printf("Enter start of range: ");
+    scanf("%d", &start);
 
-    printf("Enter number of rows : ");
-    scanf("%d",&n);
+    printf("Enter end of range: ");
+    scanf("%d", &end);
 
-    for (i=1; i<=n; i++) {
-        for (j=1; j<=i; j++) {
-            printf("*");
+    for (int i = start; i <= end; i++) {
+        int result = isPrime(i);
+        if (result == 1) {
+            printf("%d, ", i);
         }
-        printf("\n");
-    }
-    printf("\n");
-
-    for (i = 1; i <= n; i++) {
-        for (j=1; j<=(n-i); j++) {
-            printf(" ");
-        }
-        for (j = 1; j <= i; j++) {
-            printf("*");
-        }
-        printf("\n");
-    }
-    printf("\n");
-
-    for (i = 1; i <= n; i++) {
-        for (j = 1; j <= (n - i); j++) {
-            printf(" ");
-        }
-        for (j = 1; j <= i; j++) {
-            printf("* ");
-        }
-        printf("\n");
-    }
-
-    printf("\n");
-
-    for (i = 1; i <= n; i++) {
-        for (j = 1; j < i; j++)
-        {
-            printf(" ");
-        }
-        for (j = 1; j <= (n - i +1 ); j++) {
-            printf("* ");
-        }
-        printf("\n");
-    }
-
-    printf("\n");
-
-    for (i = 1; i <= n; i++) {
-        for (j = 1; j <= (n - i); j++) {
-            printf(" ");
-        }
-        for (j = 1; j <= i; j++) {
-            printf("* ");
-        }
-        printf("\n");
-    }
-    
-    for (i = 1; i < n; i++) {
-        for (j = 1; j <= i; j++) {
-            printf(" ");
-        }
-        for (j = 1; j <= (n - i); j++) {
-            printf("* ");
-        }
-        printf("\n");
     }
 
     return 0;
+}
+
+int isPrime(int n) {
+    if (n < 2) {
+        return 0;
+    }
+    for (int i = 2; i < n; i++) {
+        if (n % i == 0) {
+            return 0;
+        }
+    }
+    return 1;
 }
