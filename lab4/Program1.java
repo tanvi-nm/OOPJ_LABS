@@ -1,46 +1,43 @@
-package lab4;
+/*
+The marks obtained by a student in 5 different subjects are input through the keyboard.
+The student gets a division as per the following rules:
+I. Percentage above or equals to 60-first division
+II. Percentage between 50 to 59-second division
+III. Percentage between 40 and 49-Third division
+IV. Percentage less than 40-fail
+Write a program to calculate the division obtained by the student.[A]
+*/
 
 import java.util.Scanner;
 
 public class Program1 {
     public static void main(String[] args) {
         
-        Scanner scanner = new Scanner(System.in);
-
-        double m1,m2,m3,m4,m5,p1;
+        Scanner sc = new Scanner(System.in);
 
         System.out.print("Enter marks obtained in five subjects : ");
-        m1 = scanner.nextDouble();
-        m2 = scanner.nextDouble();
-        m3 = scanner.nextDouble();
-        m4 = scanner.nextDouble();
-        m5 = scanner.nextDouble();
+        int m1 = sc.nextInt();
+        int m2 = sc.nextInt();
+        int m3 = sc.nextInt();
+        int m4 = sc.nextInt();
+        int m5 = sc.nextInt();
 
-        Program1 per = new Program1();
-        p1 = per.calculatePercentage(m1,m2,m3,m4,m5);
-        per.displayDivision(p1);
-        
-        scanner.close();
-    }
-    public double calculatePercentage(double ... marks) {
-        double percentage=0;
-        for (int i=0; i<marks.length; i++) {
-            percentage += marks[i];
-        }
-        percentage /= marks.length;
-        return percentage;
-    }
-    public void displayDivision(double p1) {
+        double percentage = (m1 + m2 + m3 + m4 + m5) / 5.0;
+
         String division;
-        if (p1 >= 60) {
+        if (percentage >= 60) {
             division = "First Division";
-        } else if (p1 >= 50) {
+        } else if (percentage >= 50) {
             division = "Second Division";
-        } else if (p1 >= 40) {
+        } else if (percentage >= 40) {
             division = "Third Division";
         } else {
             division = "Fail";
         }
+
+        System.out.printf("Percentage: %.2f\n", percentage);
         System.out.println(division);
+        
+        sc.close();
     }
 }

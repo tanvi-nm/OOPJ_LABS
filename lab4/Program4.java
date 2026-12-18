@@ -1,34 +1,23 @@
-package lab4;
+// Write a program to check whether a year is leap year or not.[A]
 
 import java.util.Scanner;
 
 public class Program4 {
     public static void main(String[] args) {
-
-        Scanner scanner = new Scanner(System.in);
-        int n;
-
-        System.out.print("Enter any number : ");
-        n = scanner.nextInt();
-
-        Program4 num = new Program4();
-        num.isPrime(n);
         
-        scanner.close();
-    }
+        Scanner sc = new Scanner(System.in);
 
-    public void isPrime(int n) {
-        int i, flag = 1;
-        for (i = 2; i * i <= n; i++) {
-            if (n % i == 0) {
-                flag = 0;
-                break;
-            }
+        int n;
+        System.out.print("Enter any year : ");
+        n = sc.nextInt();
+
+        if (n%400==0 || (n%4==0 && n%100 != 0)) {
+            System.out.println(n + " is a leap year");
         }
-        if (flag == 1) {
-            System.out.println(n + " is a prime number");
-        } else {
-            System.out.println(n + " is not a prime number");
+        else {
+            System.out.println(n + " is not a leap year");
         }
+
+        sc.close();
     }
 }

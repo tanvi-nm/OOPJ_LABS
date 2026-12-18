@@ -1,30 +1,32 @@
-package lab4;
+// Write a program to check that the given number is prime or not.[A]
 
 import java.util.Scanner;
 
 public class Program2 {
     public static void main(String[] args) {
-        Scanner scanner = new Scanner(System.in);
-        int n;
-        System.out.print("Enter any number : ");
-        n = scanner.nextInt();
+        Scanner sc = new Scanner(System.in);
 
-        Program2 num = new Program2();
+        System.out.print("Enter any number: ");
+        int n = sc.nextInt();
 
-        if (num.oddEven(n)) {
-            System.out.println(n + " is an even number");
+        boolean isPrime = true;
+        if (n < 2) {
+            isPrime = false;
+        }
+        for (int i = 2; i * i <= n; i++) {
+            if (n % i == 0) {
+                isPrime = false;
+                break;
+            }
+        }
+
+        if (isPrime) {
+            System.out.println(n + " is a prime number");
         }
         else {
-            System.out.println(n + " is an odd number");
+            System.out.println(n + " is not a prime number");
         }
-
-        scanner.close();
-    }
-    public boolean oddEven(int n) {
-        if (n % 2 == 0) {
-            return true;
-        } else {
-            return false;
-        }
+        
+        sc.close();
     }
 }

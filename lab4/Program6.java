@@ -1,30 +1,34 @@
-package lab4;
+// Write a Java program to calculate a person's age using date of birth.[B]
 
+import java.time.LocalDate;
 import java.util.Scanner;
 
 public class Program6 {
     public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
 
-        Scanner scanner = new Scanner(System.in);
+        System.out.print("Enter your birth day: ");
+        int bDay = Integer.parseInt(sc.next());
 
-        int n,rev=0,temp;
-        System.out.print("Enter any number : ");
-        n = scanner.nextInt();
+        System.out.print("Enter your birth month: ");
+        int bMonth = Integer.parseInt(sc.next());
 
-        temp = n;
+        System.out.print("Enter your birth year: ");
+        int bYear = Integer.parseInt(sc.next());
 
-        while (temp != 0) {
-            rev = rev*10 + temp%10;
-            temp /= 10;
+        LocalDate cDate = LocalDate.now();
+
+        int cDay = cDate.getDayOfMonth();
+        int cMonth = cDate.getMonthValue();
+        int cYear = cDate.getYear();
+
+        int age = cYear - bYear;
+        if (cMonth <= bMonth && cDay < bDay) {
+            age--;
         }
 
-        if (rev == n) {
-            System.out.println(n+ " is a palindrome number");
-        }
-        else {
-            System.out.println(n + " is not a palindrome number");
-        }
+        System.out.println("Your age is: " + age);
 
-        scanner.close();
+        sc.close();
     }
 }

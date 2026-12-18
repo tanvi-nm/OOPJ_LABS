@@ -1,30 +1,29 @@
-package lab4;
+// Write a Java program to demonstrate recursion by implementing Fibonacci series.[C]
+
+import java.util.Scanner;
+
 public class Program7 {
     public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter n: ");
+        int n = sc.nextInt();
 
-        int i,j;
-        int[] nums = new int[1000]; 
+        Program7 p = new Program7();
 
-        for (i = 0; i < nums.length; i++) {
-            nums[i] = i + 1; 
+        System.out.println("Fibonacci series upto " + n + " terms:");
+        for (int i = 0; i < n; i++) {
+            System.out.print(p.fibbo(i) + ", ");
         }
 
-        for (i = 0; i < nums.length; i++) { 
-            if (nums[i] == 0 || nums[i] == 1) {
-                continue;
-            } else {
-                for (j = (2 * nums[i] - 1); j < nums.length; j = j + nums[i]) { 
-                    nums[j] = 0; 
-                }
-            }
-        }
+        sc.close();
+    }
 
-        System.out.print("All three digit prime numbers are : ");
-        for (i=99; i < nums.length; i++) {
-            if (nums[i] != 0 && nums[i] != 1) {
-                System.out.print(nums[i] + " ");
-            }
+    public int fibbo(int n) {
+        if (n == 0 || n == 1) {
+            return n;
         }
-
+        else {
+            return fibbo(n - 2) + fibbo(n - 1);
+        }
     }
 }
