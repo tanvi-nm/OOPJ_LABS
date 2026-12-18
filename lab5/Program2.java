@@ -1,29 +1,27 @@
-package lab5;
+// Write a program to print given array in reverse order.[A]
+
 import java.util.Scanner;
+
 public class Program2 {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
-        int i;
-        int[] nums = new int[4];
+        int i,n;
 
-        System.out.print("Enter four integer elements : ");
-        for (i = 0; i < 4; i++) {
-            nums[i] = sc.nextInt();
+        System.out.print("Enter number of elements : ");
+        n = sc.nextInt();
+
+        int[] arr = new int[n];
+
+        for (i=0; i<n; i++) {
+            System.out.print("Enter element " + (i + 1) + ": ");
+            arr[i] = sc.nextInt();
         }
 
-        Program2 array = new Program2();
-        double avg = array.avgOfArray(nums);
-        System.out.println("The average of given numbers is : " + avg);
+        System.out.println("Array elements in reverse order: ");
+        for (i = (n - 1); i >= 0; i--) {
+            System.out.print(arr[i] + " ");
+        }
 
         sc.close();
-    }
-    public double avgOfArray(int[] nums) {
-        double avg = 0;
-        int i;
-        for (i = 0; i < 4; i++) {
-            avg += nums[i];
-        }
-        avg /= 4.0;
-        return avg;
     }
 }

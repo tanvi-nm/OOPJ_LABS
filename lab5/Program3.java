@@ -1,31 +1,38 @@
-package lab5;
+// Write a Java program to copy all the elements of an array to another array and print both the array elements.[A]
+
 import java.util.Scanner;
+
 public class Program3 {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
-        int i,n;
 
         System.out.print("Enter number of elements : ");
-        n = sc.nextInt();
+        int n = sc.nextInt();
 
-        int[] nums = new int[n];
+        int[] arr = new int[n];
+        int[] newArr = new int[n];
 
-        System.out.print("Enter array elements : ");
-        for (i=0; i<n; i++) {
-            nums[i] = sc.nextInt();
+        for (int i = 0; i < n; i++) {
+            System.out.print("Enter element " + (i + 1) + ": ");
+            arr[i] = sc.nextInt();
         }
 
-        Program3 array = new Program3();
-        array.printReverseArray(nums);
+        for (int i = 0; i < n; i++) {
+            newArr[i] = arr[i];
+        }
+
+        System.out.println("Original Array elements: ");
+        for (int i = 0; i < n; i++) {
+            System.out.print(arr[i] + " ");
+        }
+        System.out.println();
+        System.out.println();
+
+        System.out.println("Copied Array elements: ");
+        for (int i = 0; i < n; i++) {
+            System.out.print(newArr[i] + " ");
+        }
 
         sc.close();
     }
-    public void printReverseArray(int[] nums) {
-        int i, n=nums.length;
-        System.out.println("Array elements in reverse order are : ");
-        for (i = (n - 1); i >= 0; i--) {
-            System.out.print(nums[i] + " ");
-        }
-    }
-    
 }

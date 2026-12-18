@@ -1,55 +1,48 @@
-package lab5;
+/*
+There is an integer array nums sorted in ascending order (with distinct values).
+Prior to being passed to your function, nums is possibly rotated at an unknown pivot
+index k (1 <= k < nums.length) such that the resulting array is [nums[k], nums[k+1], ...,
+nums[n-1], nums[0], nums[1], ..., nums[k-1]] (0-indexed). For example, [0,1,2,4,5,6,7] might
+be rotated at pivot index 3 and become [4,5,6,7,0,1,2].
+Given the array nums after the possible rotation and an integer target, return the index of
+target if it is in nums, or -1 if it is not in nums.[C]
+Example 1:
+Input: nums = [4,5,6,7,0,1,2], target = 0
+Output: 4
+Example 2:
+Input: nums = [4,5,6,7,0,1,2], target = 3
+Output: -1
+*/
+
 import java.util.Scanner;
+
 public class Program7 {
     public static void main(String[] args) {
         
         Scanner sc = new Scanner(System.in);
-        int i,n,k,target, ans=-1;
 
         System.out.print("Enter number of elements : ");
-        n = sc.nextInt();
+        int n = sc.nextInt();
 
         int[] nums = new int[n];
-        System.out.print("Enter array elements : ");
-        for (i=0; i<n; i++) {
+        System.out.print("Enter elements: ");
+        for (int i=0; i < n; i++) {
             nums[i] = sc.nextInt();
         }
 
-        System.out.print("Enter pivot index [0,len-1] : ");
-        k = sc.nextInt();
-
         System.out.print("Enter target element : ");
-        target = sc.nextInt();
+        int target = sc.nextInt();
 
-        Program7 array = new Program7();
-        nums = array.rotateArray(nums, k);
-
-        for (i=0; i<nums.length; i++) {
+        int ans = -1;
+        for (int i=0; i < nums.length; i++) {
             if (nums[i] == target) {
                 ans = i;
                 break;
             }
         }
 
-        System.out.println("After rotation element is found at index " + ans);
+        System.out.println(ans);
 
         sc.close();
-    }
-    public int[] rotateArray(int[] nums, int k) {
-
-        nums = reverseArray(nums, 0, nums.length);
-        nums = reverseArray(nums, 0, k+1);
-        nums = reverseArray(nums, k+1, nums.length);
-
-        return nums;
-    }
-    public static int[] reverseArray(int[] nums, int start, int end) {
-        int i,temp;
-        for (i=start; i<end/2; i++) {
-            temp = nums[i];
-            nums[i] = nums[end-i-1];
-            nums[end-i-1] = temp;
-        }
-        return nums;
     }
 }
