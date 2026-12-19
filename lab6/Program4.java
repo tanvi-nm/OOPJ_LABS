@@ -1,4 +1,4 @@
-package lab6;
+// Program4
 
 class A {
     int[] nums = { 1, 3, 5, 3, 7 };

@@ -1,23 +1,35 @@
-package lab6;
+// Program6
 
-class StringClass {
-    String s = "Hello World";
+import java.util.Scanner;
 
-    public void findLen() {
-        System.out.println(s.length());
+class Account {
+    private int accNum;
+    private double balance;
+
+    public void setter(int accNum, double balance) {
+        this.accNum = accNum;
+        this.balance = balance;
     }
 
-    public void printSecondHalf() {
-        System.out.println(s.substring(s.length()/2));
+    public void getter() {
+        System.out.println("Account number: " + accNum);
+        System.out.println("Balance: " + balance);
     }
-
 }
+
 public class Program6 {
     public static void main(String[] args) {
-        
-        StringClass string = new StringClass();
-        string.findLen();
-        string.printSecondHalf();
+        Scanner sc = new Scanner(System.in);
 
+        Account a = new Account();
+        System.out.println("Enter account number and balance: ");
+        a.setter(sc.nextInt(), sc.nextDouble());
+
+        // a.getter();
+
+        // System.out.println(a.accNum);
+        // System.out.println(a.balance);
+
+        sc.close();
     }
 }

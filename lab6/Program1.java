@@ -1,46 +1,35 @@
-package lab6;
+// Write a program to create circle class with area function to find area of circle. [A]
 
 import java.util.Scanner;
 
-class Student {
-    String name;
-    int roll_no;
-    double SPI;
-    String course;
+class Circle {
+    double radius;
+    
+    public void setter(double radius) {
+        this.radius = radius;
+    }
 
-    void set(String name, int n, double spi, String course) {
-        this.name = name;
-        this.roll_no = n;
-        this.SPI = spi;
-        this.course = course;
+    public double getter() {
+        return radius;
     }
-    void get() {
-        System.out.println("Name : " + name + " Roll No.: " + roll_no + " SPI: " + SPI + " Course: " + course);
+
+    double calcArea() {
+        return (Math.PI * radius * radius);
     }
-    
 }
+
 public class Program1 {
-    
     public static void main(String[] args) {
         
-        Student student1 = new Student();
-        Student student2 = new Student();
-        Student student3 = new Student();
-
         Scanner sc = new Scanner(System.in);
 
-        System.out.print("For student 1, enter name, roll number, spi and course : ");
-        student1.set(sc.next(), sc.nextInt(), sc.nextDouble(), sc.next());
-        
-        System.out.print("For student 2, enter name, roll number, spi and course : ");
-        student2.set(sc.next(), sc.nextInt(), sc.nextDouble(), sc.next());
+        Circle c1 = new Circle();
+        System.out.print("Enter radius of circle: ");
+        double r = sc.nextDouble();
 
-        System.out.print("For student 3, enter name, roll number, spi and course : ");
-        student3.set(sc.next(), sc.nextInt(), sc.nextDouble(), sc.next());
-
-        student1.get();
-        student2.get();
-        student3.get();
+        c1.setter(r);
+        System.out.println(c1.getter());
+        System.out.println("Area: " + c1.calcArea());
 
         sc.close();
     }
