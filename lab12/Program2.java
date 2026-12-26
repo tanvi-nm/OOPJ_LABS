@@ -5,6 +5,7 @@ class InSufficientFundException extends Exception {
         super(msg);
     }
 }
+
 class Account {
     int accNo;
     double balance;
@@ -17,6 +18,7 @@ class Account {
     void displayBalance() {
         System.out.println("Available balance : " + balance);
     }
+
     void deposit(double amt) {
         balance += amt;
         displayBalance();
@@ -30,6 +32,7 @@ class Account {
         displayBalance();
     }
 }
+
 public class Program2 {
     public static void main(String[] args) throws InSufficientFundException {
         Account a1 = new Account(1001, 3000);

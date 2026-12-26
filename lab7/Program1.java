@@ -1,25 +1,53 @@
-package lab7;
-
 import java.util.Scanner;
 
-class Circle {
-    double radius;
-    Circle(double radius) {
-        this.radius = radius;
+class Student {
+    String name;
+    int rollNo;
+    double SPI;
+    String course;
+
+    public void setter(String name, int rollNo, double SPI, String course) {
+        this.name = name;
+        this.rollNo = rollNo;
+        this.SPI = SPI;
+        this.course = course;
     }
-    double area() {
-        return Math.PI*radius*radius;
+
+    public void getter() {
+        System.out.println("Name: " + name);
+        System.out.println("Roll No: " + rollNo);
+        System.out.println("SPI: " + SPI);
+        System.out.println("Course: " + course);
     }
 }
+
 public class Program1 {
     public static void main(String[] args) {
-        
         Scanner sc = new Scanner(System.in);
 
-        System.out.print("Enter radius of circle : ");
-        Circle c1 = new Circle(sc.nextDouble());
+        Student s1 = new Student();
+        Student s2 = new Student();
+        Student s3 = new Student();
 
-        System.out.println("Area of circle is : " + c1.area());
+        System.out.println("For the first student, enter name, rollNo, SPI, course: ");
+        s1.setter(sc.next(), sc.nextInt(), sc.nextDouble(), sc.next());
+
+        System.out.println("For the second student, enter name, rollNo, SPI, course: ");
+        s2.setter(sc.next(), sc.nextInt(), sc.nextDouble(), sc.next());
+
+        System.out.println("For the third student, enter name, rollNo, SPI, course: ");
+        s3.setter(sc.next(), sc.nextInt(), sc.nextDouble(), sc.next());
+
+        System.out.println();
+        System.out.println("Student 1: ");
+        s1.getter();
+        System.out.println();
+        System.out.println("Student 2: ");
+        s2.getter();
+        System.out.println();
+        System.out.println("Student 3: ");
+        s3.getter();
+
         sc.close();
     }
 }

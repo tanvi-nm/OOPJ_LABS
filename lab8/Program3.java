@@ -1,5 +1,6 @@
-package lab8;
-import java.util.*;
+// Program3
+
+import java.util.Scanner;
 
 class BankAccount {
     int accountNo;
@@ -29,6 +30,7 @@ class BankAccount {
         System.out.println("Interest : " + interestRate);
     }
 }
+
 public class Program3 {
     public static void main(String[] args) {
         

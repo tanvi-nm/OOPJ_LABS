@@ -1,5 +1,3 @@
-// Program6
-
 import java.util.Scanner;
 
 class Account {
@@ -25,7 +23,7 @@ public class Program6 {
         System.out.println("Enter account number and balance: ");
         a.setter(sc.nextInt(), sc.nextDouble());
 
-        // a.getter();
+        a.getter();
 
         // System.out.println(a.accNum);
         // System.out.println(a.balance);

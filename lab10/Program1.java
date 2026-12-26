@@ -1,8 +1,8 @@
-package lab10;
 abstract class Vegetable extends Object{
     String colour;
     abstract void dispColor();
 }
+
 class Potato extends Vegetable {
     String colour = "Brown";
 
@@ -15,6 +15,7 @@ class Potato extends Vegetable {
         System.out.println(colour);
     }
 }
+
 class Brinjal extends Vegetable {
     String colour = "Purple";
 
@@ -39,6 +40,7 @@ class Tomato extends Vegetable {
         System.out.println(colour);
     }
 }
+
 public class Program1 {
     public static void main(String[] args) {
         Potato p1 = new Potato();
@@ -55,6 +57,5 @@ public class Program1 {
 
         t1.dispColor();
         System.out.println(t1.toString());
-        
     }
 }

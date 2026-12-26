@@ -1,16 +1,25 @@
-package lab8;
-import java.util.*;
+// Program2
+
+import java.util.Scanner;
+
 class Objects {
     int a;
-    static int numOfObjs = 0;
+    static int numOfObjs;
+
+    static {
+        numOfObjs = 0;
+    }
+
     Objects(int a) {
         this.a = a;
         numOfObjs++;
     }
+    
     static void getter() {
         System.out.println("Number of objects = " + numOfObjs);
     }
 }
+
 public class Program2 {
     public static void main(String[] args) {
 

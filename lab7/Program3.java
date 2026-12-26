@@ -1,45 +1,50 @@
-package lab7;
 import java.util.Scanner;
 
-class CountVowels {
-    String s;
-    int aCount, eCount, iCount, oCount, uCount;
-    void count() {
+class University {
+    String name;
+    String loc;
 
-        Scanner sc = new Scanner(System.in);
-        while (true) {
+    University() {
+        System.out.println("Welcome user!");
+    }
 
-            System.out.print("Enter sentence : ");
-            s = sc.nextLine();
+    University(String name) {
+        this.name = name;
+        System.out.println("Welcome to " + name + " university");
+    }
 
-            if (s.equals("quit")) {
-                break;
-            }
+    University(String name, String loc) {
+        this.name = name;
+        this.loc = loc;
+        System.out.println("Welcome to " + name + " university located in " + loc);
+    }
 
-            int n = s.length();
-            for (int i=0; i<n; i++) {
-                switch (s.charAt(i)) {
-                    case 'a' : case 'A' : aCount++; break;
-                    case 'e' : case 'E' : eCount++; break;
-                    case 'i' : case 'I' : iCount++; break;
-                    case 'o' : case 'O' : oCount++; break;
-                    case 'u' : case 'U' : uCount++;
-                }
-            }
-        }
-        System.out.println("count of 'a' : " + aCount);
-        System.out.println("count of 'e' : " + eCount);
-        System.out.println("count of 'i' : " + iCount);
-        System.out.println("count of 'o' : " + oCount);
-        System.out.println("count of 'u' : " + uCount);
+    public void getDetails() {
+        System.out.println("Welcome user!");
+    }
 
-        sc.close();
+    public void getDetails(String name) {
+        System.out.println("Name: " + name);
+    }
+
+    public void getDetails(String name, String loc) {
+        System.out.println("Name: " + name);
+        System.out.println("Location: " + loc);
     }
 }
+
 public class Program3 {
     public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        University u1 = new University();
+        University u2 = new University("Darshan");
+        University u3 = new University("Darshan uni", "Rajkot");
+
+        u1.getDetails();
+        u2.getDetails(u2.name);
+        u3.getDetails(u3.name, u3.loc);
         
-        CountVowels c = new CountVowels();
-        c.count();
+        sc.close();
     }
 }

@@ -1,27 +1,47 @@
-package lab7;
 import java.util.Scanner;
-class Time {
-    int hours,minutes;
-    Time(int hours, int minutes) {
-        this.hours = hours;
-        this.minutes = minutes;
+
+class Complex {
+    double real;
+    double imaginary;
+
+    Complex() {
+        this.real = 0;
+        this.imaginary = 0;
     }
-    double angle() {
-        double hAngle = hours*30 + minutes*0.5;
-        double mAngle = minutes*6;
-        double angle = Math.abs(mAngle - hAngle);
-        return Math.min(angle, 360-angle);
+
+    Complex (double real, double imaginary) {
+        this.real = real;
+        this.imaginary = imaginary;
+    }
+
+    Complex addition(Complex c1, Complex c2) {
+        this.real = c1.real + c2.real;
+        this.imaginary = c1.imaginary + c2.imaginary;
+        return this;
     }
 }
+
 public class Program2 {
     public static void main(String[] args) {
-
+        
         Scanner sc = new Scanner(System.in);
 
-        System.out.print("Enter time (hours & minutes) : ");
+        System.out.print("Enter first complex number : ");
+        Complex c1 = new Complex(sc.nextDouble(), sc.nextDouble());
 
-        Time t1 = new Time(sc.nextInt(), sc.nextInt());
-        System.out.println("The angle between hour and minute hand is : " + t1.angle() + "°");
+        System.out.print("Enter second complex number : ");
+        Complex c2 = new Complex(sc.nextDouble(), sc.nextDouble());
+
+        Complex c3 = new Complex();
+        c3 = c3.addition(c1, c2);
+
+        System.out.print("Addition of the two complex number is : ");
+        if (c3.imaginary < 0) {
+            System.out.println(c3.real + " " + c3.imaginary + "i");
+        }
+        else {
+            System.out.println(c3.real + " +" + c3.imaginary + "i");
+        }
 
         sc.close();
     }

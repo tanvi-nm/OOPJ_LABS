@@ -1,4 +1,3 @@
-package lab8;
 import java.util.Scanner;
 
 class Time {
@@ -15,10 +14,10 @@ class Time {
         this.seconds = seconds;
     }
 
-    Time addition(Time t1, Time t2, Time t3) {
-        this.seconds = t1.seconds + t2.seconds + t3.seconds;
-        this.minutes = t1.minutes + t2.minutes + t3.seconds;
-        this.hours = t1.hours + t2.hours + t3.hours;
+    Time addition(Time t1, Time t2) {
+        this.seconds = t1.seconds + t2.seconds;
+        this.minutes = t1.minutes + t2.minutes;
+        this.hours = t1.hours + t2.hours;
 
         while (this.seconds >= 60) {
             this.minutes++;
@@ -42,12 +41,19 @@ public class Program1 {
         System.out.print("Enter Time2 : ");
         Time t2 = new Time(sc.nextInt(), sc.nextInt(), sc.nextInt());
 
-        System.out.print("Enter Time3 : ");
-        Time t3 = new Time(sc.nextInt(), sc.nextInt(), sc.nextInt());
+        Time t3 = new Time();
+        t3 = t3.addition(t1, t2);
 
-        Time t4 = new Time();
-        t4 = t4.addition(t1, t2, t3);
-        System.out.print("Time1 + Time2 : " + t4.hours + ":" + t4.minutes + ":" + t4.seconds);
+        System.out.println("Time1 + Time2:");
+
+        if (t3.hours < 10) System.out.print("0" + t3.hours + ":");
+        else System.out.print(t3.hours + ":");
+
+        if (t3.minutes < 10) System.out.print("0" + t3.minutes + ":");
+        else System.out.print(t3.minutes + ":");
+
+        if (t3.seconds < 10) System.out.print("0" + t3.seconds + ":");
+        else System.out.print(t3.seconds + ":");
 
         sc.close();
     }

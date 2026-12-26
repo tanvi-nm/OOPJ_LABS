@@ -1,4 +1,3 @@
-package lab10;
 abstract class BankAccount {
     abstract void deposit(double amt);
     abstract void withdraw(double amt);

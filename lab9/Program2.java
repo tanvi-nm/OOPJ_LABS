@@ -1,5 +1,3 @@
-package lab9;
-
 class Employee {
     int id;
     String name;

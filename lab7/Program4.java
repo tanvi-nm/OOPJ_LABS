@@ -1,49 +1,39 @@
-package lab7;
-import java.util.Scanner;
+class University {
+    String name;
+    String loc;
+    Department d;
 
-class Complex {
-    double real;
-    double imaginary;
+    class Department {
+        String deptName;
+        String HODName;
+        int numOfFaculties;
 
-    Complex() {
-        this.real = 0;
-        this.imaginary = 0;
+        Department(String deptName, String HODName, int numOfFaculties) {
+            this.deptName = deptName;
+            this.HODName = HODName;
+            this.numOfFaculties = numOfFaculties;
+        }
     }
 
-    Complex (double real, double imaginary) {
-        this.real = real;
-        this.imaginary = imaginary;
+    University(String name, String loc, String deptName, String HODName, int numOfFaculties) {
+        d = new Department(deptName, HODName, numOfFaculties);
+        this.name = name;
+        this.loc = loc;
     }
 
-    Complex addition(Complex c1, Complex c2) {
-        this.real = c1.real + c2.real;
-        this.imaginary = c1.imaginary + c2.imaginary;
-        return this;
+    public void display() {
+        System.out.println("University name: " + name);
+        System.out.println("Location: " + loc);
+        System.out.println("Dept name: " + d.deptName);
+        System.out.println("HOD Name: " + d.HODName);
+        System.out.println("Number of faculties: " + d.numOfFaculties);
     }
+
 }
 
 public class Program4 {
     public static void main(String[] args) {
-        
-        Scanner sc = new Scanner(System.in);
-
-        System.out.print("Enter first complex number : ");
-        Complex c1 = new Complex(sc.nextDouble(), sc.nextDouble());
-
-        System.out.print("Enter second complex number : ");
-        Complex c2 = new Complex(sc.nextDouble(), sc.nextDouble());
-
-        Complex c3 = new Complex();
-        c3 = c3.addition(c1, c2);
-
-        System.out.print("Addition of the two complex number is : ");
-        if (c3.imaginary < 0) {
-            System.out.println(c3.real + " " + c3.imaginary + "i");
-        }
-        else {
-            System.out.println(c3.real + " +" + c3.imaginary + "i");
-        }
-
-        sc.close();
+        University u = new University("Darshan", "Rajkot", "Computer", "Chintan Sir", 30);
+        u.display();
     }
 }

@@ -1,9 +1,8 @@
-package lab11;
-
 interface A {
     int x = 5;
     void methOfA();
 }
+
 interface A1 extends A {
     int y = 10;
     void methOfA1();
@@ -26,11 +25,11 @@ class B implements A12 {
     }
 
     public void methOfA1() {
-        System.out.println("Constant of A : " + y);
+        System.out.println("Constant of A1 : " + y);
     }
 
     public void methOfA2() {
-        System.out.println("Constant of A : " + z);
+        System.out.println("Constant of A2 : " + z);
     }
 
     public void methOfA12() {

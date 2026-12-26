@@ -1,4 +1,3 @@
-package lab11;
 interface Car {
     void moveForward();
     void moveBackward();
@@ -6,6 +5,7 @@ interface Car {
     void moveRight();
     void applyBrakes();
 }
+
 class Swift implements Car {
     public void moveForward() {
         System.out.println("Swift is moving forward");

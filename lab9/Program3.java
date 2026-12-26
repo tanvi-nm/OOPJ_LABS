@@ -1,32 +1,35 @@
-package lab9;
-class Parent {
-    int x;
-    Parent(int x) {
-        this.x = x;
-    }
-    void display() {
-        System.out.println(x);
+class Payment {
+    public void processPayment() {
+        System.out.println("No details found");
     }
 }
-class Child extends Parent {
-    int x = 2;
-    int y;
-    Child(int y) {
-        super(y);
-        this.y = y;
-    }
-    
-    void display() {
-        super.display();
-        System.out.println(y);
+
+class CreditCard extends Payment {
+    public void processPayment() {
+        System.out.println("Paying via credit card");
     }
 }
+
+class UPI extends Payment {
+    public void processPayment() {
+        System.out.println("Paying via UPI");
+    }
+}
+
+class NetBanking extends Payment {
+    public void processPayment() {
+        System.out.println("Paying via Net Banking");
+    }
+}
+
 public class Program3 {
     public static void main(String[] args) {
-        
-        Child c1 = new Child(10);
+        CreditCard c1 = new CreditCard();
+        UPI u1 = new UPI();
+        NetBanking n1 = new NetBanking();
 
-        c1.display();
-        System.out.println(c1.x);
+        c1.processPayment();
+        u1.processPayment();
+        n1.processPayment();
     }
 }

@@ -1,5 +1,3 @@
-package lab11;
-
 interface Transport {
     void deliver();
 }
@@ -7,33 +5,34 @@ interface Transport {
 abstract class Animal {
     abstract void dispName();
 }
-class Tiger extends Animal{
+
+class Tiger extends Animal {
     void dispName() {
         System.out.println("Tiger");
     }
 }
 
-class Camel extends Animal implements Transport{
+class Camel extends Animal implements Transport {
     void dispName() {
         System.out.println("Camel");
     }
     public void deliver() {
-        System.out.println("Camel class mplements deliver method");
+        System.out.println("Camel class implements deliver method");
     }
 }
 
-class Deer extends Animal{
+class Deer extends Animal {
     void dispName() {
         System.out.println("Deer");
     }
 }
 
-class Donkey extends Animal implements Transport{
+class Donkey extends Animal implements Transport {
     void dispName() {
         System.out.println("Donkey");
     }
     public void deliver() {
-        System.out.println("Donkey class mplements deliver method");
+        System.out.println("Donkey class implements deliver method");
     }
 }
 

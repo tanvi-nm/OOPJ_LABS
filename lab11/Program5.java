@@ -1,33 +1,36 @@
-package lab11;
-
-interface Playable {
-    void play();
-}
-class Football implements Playable {
-    public void play() {
-        System.out.println("Playing football");
+class Restaurant {
+    void prepareOrder() {
+        System.out.println("Preparing food");
     }
 }
 
-class Volleyball implements Playable {
-    public void play() {
-        System.out.println("Playing volleyball");
+class FastFood extends Restaurant {
+    void prepareOrder() {
+        System.out.println("Preparing fast food");
     }
 }
 
-class Basketball implements Playable {
-    public void play() {
-        System.out.println("Playing basketball");
+class SouthIndian extends Restaurant {
+    void prepareOrder() {
+        System.out.println("Preparing South Indian food");
     }
 }
+
+class ChineseRestaurant extends Restaurant {
+    void prepareOrder() {
+        System.out.println("Preparing Chinese food");
+    }
+}
+
 public class Program5 {
     public static void main(String[] args) {
-        Football f1 = new Football();
-        Volleyball v1 = new Volleyball();
-        Basketball b1 = new Basketball();
 
-        f1.play();
-        v1.play();
-        b1.play();
+        Restaurant r1 = new FastFood();
+        Restaurant r2 = new SouthIndian();
+        Restaurant r3 = new ChineseRestaurant();
+
+        r1.prepareOrder();
+        r2.prepareOrder();
+        r3.prepareOrder();
     }
 }

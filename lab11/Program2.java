@@ -1,5 +1,3 @@
-package lab11;
-
 interface EventListener {
     void performEvent();
 }
