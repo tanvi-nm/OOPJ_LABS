@@ -74,12 +74,13 @@ javac Program2.java
 java Program2 Alice 20
 ```
 
-* `args[0]` $\rightarrow$ `"Alice"` | `args[1]` $\rightarrow$ `"20"`
+- `args[0]` $\rightarrow$ `"Alice"` | `args[1]` $\rightarrow$ `"20"`
 
 > [IMPORTANT]
 > `args[]` always stores **`String`** values! Convert before doing math:
 > ```java
 > int num = Integer.parseInt(args[1]);        // "20" -> 20
+> ```
 
 <br>
 
@@ -102,3 +103,23 @@ sc.close();                               // 3. Close (end of main)
 | `String` | `sc.nextLine()` | Full line *(includes spaces)* |
 | `boolean` | `sc.nextBoolean()` | `true` / `false` |
 | `char` | **`sc.next().charAt(0)`** | **Single character** *(no `nextChar()` in Java!)* |
+
+<br>
+
+## 5. 🧠 Class vs. Object Memory Allocation
+
+A **class** is only a logical **blueprint** (template). Defining a class **does not occupy any memory** for its data.
+
+Memory is only allocated when an **object** is created, specifically whenever the **`new`** keyword is used:
+
+```java
+Scanner sc = new Scanner(System.in);
+```
+
+| Memory Area | What is Stored | Example |
+| :--- | :--- | :--- |
+| **Stack** | Reference variable (holds the memory address) | `sc` |
+| **Heap** | Actual object created using `new` | `new Scanner(System.in)` |
+
+> [NOTE]
+> The reference variable (`sc`) is stored in **Stack** memory and points to the actual object allocated in **Heap** memory.
