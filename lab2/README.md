@@ -17,7 +17,7 @@
 ## 2. 🧬 Anatomy of a Java Program
 
 ```java
-// File: Welcome.java
+// File: Program2.java
 public class Program2 {
     public static void main(String[] args) {
         System.out.println("Welcome to OOPJ Lab!");
@@ -58,7 +58,7 @@ public class Program2 {
 ## 3. ⚡ Compile & Run Java Programs
 
 ```bash
-javac Program2.java             # Compile -> creates FileName.class
+javac Program2.java             # Compile -> creates Program2.class file
 java Program2                   # Run (NO .java or .class extension!)
 ```
 
